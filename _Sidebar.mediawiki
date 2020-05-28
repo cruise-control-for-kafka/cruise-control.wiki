@@ -3,6 +3,7 @@
 * [[Overview | Overview]]
 * '''User Guide'''
 ** [[REST APIs | REST API]]
+** [[Security | Security]]
 ** [[Pluggable Components | Pluggable Components]]
 ** [[Configurations | Configurations]]
 ** [[Sensors | Sensors]]
