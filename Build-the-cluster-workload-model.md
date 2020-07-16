@@ -1,14 +1,14 @@
 ## Kafka Raw Metrics
-Kafka Cruise Control uses utilization of four resources to build its workload model.
+Cruise Control uses utilization of four resources to build its workload model.
 
-| Resource         | Granularity of Raw Metric                    |
-|------------------|----------------------------------------------|
-| CPU              | Per Broker                                   |
-| Disk Utilization | Per Replica                                  |
-| Bytes In Rate    | All the Leader Replicas of aTopic per broker |
-| Bytes Out Rate   | All the Leader Replicas of aTopic per broker |
+| Resource         | Granularity of Raw Metric                     |
+|------------------|-----------------------------------------------|
+| CPU              | Per broker                                    |
+| Disk Utilization | Per replica                                   |
+| Bytes In Rate    | All the leader replicas of a topic per broker |
+| Bytes Out Rate   | All the leader replicas of a topic per broker |
 
-Because Kafka Cruise Control needs the metric sample granularity to be at replica level in order to build a cluster model. We need to derive the raw metric of CPU and network to get the replica level metrics.
+Because Cruise Control needs the metric sample granularity to be at replica level to build a cluster model, we derive the raw metric of CPU and network to get the replica level metrics.
 
 ## Deriving Network IO Metric
 The algorithm we use are the following:
@@ -20,7 +20,7 @@ Replica_Bytes_Out_Rate =
 Topic_Bytes_In_Rate_On_Broker / Num_Partition_Of_The_Topic_On_Broker
 
 ## Deriving CPU Utilization Metric
-CPU utilization is much more complicated to derive. We are using a bytes based workload model with coefficient. Kafka Cruise Control supports two ways to derive the CPU utilization.
+CPU utilization is more complicated to derive. We are using a bytes-based load model with coefficient. Cruise Control supports two ways to derive the CPU utilization.
 * Heuristic Static Model
 * Linear Regression Model
 
@@ -44,7 +44,7 @@ Broker_CPU_Utilization *
 (a * Leader_Bytes_In_Rate_On_Broker + b * Leader_Bytes_Out_rate_On_Broker + c * Follower_Bytes_In_Rate_On_Broker)
 
 ### Linear Regression Model (In development and testing)
-The linear regression model requires user to train the model by triggering the training before bootstrapping or filling the samples into the workload snapshots. It demands the training samples to be diverse enough in order to get accurate coefficients.
+The linear regression model requires user to train the model by triggering the training before bootstrapping or filling the samples into the load windows. It demands the training samples to be diverse enough in order to get accurate coefficients.
 
 Broker_CPU_Utilization = 
 **a** * Leader_Bytes_In_Rate_On_Broker + **b** * Leader_Bytes_Out_rate_On_Broker + **c** * Follower_Bytes_In_Rate_On_Broker
