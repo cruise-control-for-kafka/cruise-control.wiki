@@ -17,3 +17,4 @@
 ** [[cruise control client Usage in Python Applications | cruise control client Usage in Python Applications]]
 * '''Developer Guide'''
 ** [[Write your own goals | Write your own goals]]
+** [[Build the cluster workload model | Build the cluster workload model]]
