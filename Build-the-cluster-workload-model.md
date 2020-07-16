@@ -20,7 +20,7 @@ Replica_Bytes_Out_Rate =
 Topic_Bytes_In_Rate_On_Broker / Num_Partition_Of_The_Topic_On_Broker
 
 ## Deriving CPU Utilization Metric
-CPU utilization is more complicated to derive. We are using a bytes-based load model with coefficient. Cruise Control supports two ways to derive the CPU utilization.
+CPU utilization is more complicated to derive. We are using a bytes-based load model with coefficients. Cruise Control supports two ways to derive the CPU utilization.
 * Heuristic Static Model
 * Linear Regression Model
 
@@ -33,7 +33,7 @@ b - CPU contribution weight for Leader_Bytes_Out_Rate
 
 c - CPU contribution weight for Follower_Bytes_In_Rate
 
-Partition_Leader_CPU_Utitization = 
+Partition_Leader_CPU_Utilization = 
 Broker_CPU_Utilization * 
 (a * Partition_Leader_Bytes_In_Rate + b * Partition_Leader_Bytes_Out_Rate) / 
 (a * Leader_Bytes_In_Rate_On_Broker + b * Leader_Bytes_Out_rate_On_Broker + c * Follower_Bytes_In_Rate_On_Broker)
@@ -66,10 +66,10 @@ Log compaction is another contribution to CPU Utilization, but given that it is 
 
 #### Issues and Solutions to Linear Regression Model:
 ##### More variables are needed
-So far we assumed the CPU utilization is only associated with throughput. This is likely over-simplified. We should collect more metrics to take ProduceRequestRate, ConsumerRequestRate and average request size into consideration. That also means we need to collect per partition request rate as well.
+So far we assumed the CPU utilization is associated only with throughput. This is likely over-simplified. We should collect more metrics to take ProduceRequestRate, ConsumerRequestRate and average request size into consideration. That also means we need to collect per partition request rate as well.
 
 ##### Unbalanced Distribution of Metric Samples
-Most of the metrics samples collected fall in a narrow range of CPU utilizations (e.g. 40% - 60%), a naive regression will cause cause the model to be biased due to the heavy weight of the samples in this CPU utilization range, thus cause inaccurate estimation when the CPU utilization falls out of this range.
+Most of the metrics samples collected fall in a narrow range of CPU utilization (e.g. 40% - 60%), a naive regression will cause the model to be biased due to the heavyweight of the samples in this CPU utilization range, thus cause inaccurate estimation when the CPU utilization falls out of this range.
 
 The solution to this issue is to selectively choose the samples to remove the bias introduced by the uneven sample distribution.
 
