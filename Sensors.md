@@ -8,7 +8,6 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 * AnomalyDetector
 * GoalOptimizer
 * MetricFetcherManager
-* SessionManager
 * KafkaCruiseControlServlet
 
 ### Executor Sensors
@@ -41,6 +40,7 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 |-------------------------------------------------------------------|---------------------------------------------------------------------------|
 | The number of monitored windows                                   | kafka.cruisecontrol:name=LoadMonitor.total-monitored-windows              |
 | The number of partitions that is valid but require extrapolations | kafka.cruisecontrol:name=LoadMonitor.num-partitions-with-extrapolations   |
+| The number of topics                                              | kafka.cruisecontrol:name=LoadMonitor.num-topics                           |
 | The number of valid windows                                       | kafka.cruisecontrol:name=LoadMonitor.valid-windows                        |
 | The monitored partition percentage                                | kafka.cruisecontrol:name=LoadMonitor.monitored-partitions-percentage      |
 | Cluster model creation time in ms                                 | kafka.cruisecontrol:name=LoadMonitor.cluster-model-creation-timer         |
@@ -65,6 +65,9 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 | Whether topic anomaly self-healing is enabled or not                                                      | kafka.cruisecontrol:name=AnomalyDetector.topic_anomaly-self-healing-enabled   |
 | Whether goal violation detector identified goals that require human intervention (e.g. cluster expansion) | kafka.cruisecontrol:name=AnomalyDetector.GOAL_VIOLATION-has-unfixable-goals   |
 | Balancedness score (100 = fully-balanced, 0 = fully-unbalanced, -1 = has dead-brokers / disks in cluster) | kafka.cruisecontrol:name=AnomalyDetector.balancedness-score                   |
+| Whether the cluster is under-provisioned or not                                                           | kafka.cruisecontrol:name=AnomalyDetector.under-provisioned                    |
+| Whether the cluster is over-provisioned or not                                                            | kafka.cruisecontrol:name=AnomalyDetector.over-provisioned                     |
+| Whether the cluster is right-sized or not                                                                 | kafka.cruisecontrol:name=AnomalyDetector.right-sized                          |
 | Mean time to start a self-healing fix                                                                     | kafka.cruisecontrol:name=AnomalyDetector.mean-time-to-start-fix-ms            |
 | Broker failure rate                                                                                       | kafka.cruisecontrol:name=AnomalyDetector.broker-failure-rate                  |
 | Goal violation rate                                                                                       | kafka.cruisecontrol:name=AnomalyDetector.goal-violation-rate                  |
@@ -87,13 +90,6 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 | The time taken by each round of partition sample fetch    | kafka.cruisecontrol:name=MetricFetcherManager.partition-samples-fetcher-timer        |
 | The rate of training sample fetch failures                | kafka.cruisecontrol:name=MetricFetcherManager.training-samples-fetcher-failure-rate  |
 | The time taken by each training sample fetch              | kafka.cruisecontrol:name=MetricFetcherManager.training-samples-fetcher-timer         |
-
-### SessionManager Sensors
-
-| DESCRIPTION                   | MBEAN NAME                                                            |
-|-------------------------------|-----------------------------------------------------------------------|
-| Session lifetime              | kafka.cruisecontrol:name=SessionManager.session-lifetime-timer        |
-| Session creation failure rate | kafka.cruisecontrol:name=SessionManager.session-creation-failure-rate |
 
 ### KafkaCruiseControlServlet Sensors
 
