@@ -1,6 +1,7 @@
 '''Contents'''
 * [[Home | Cruise Control Wiki]]
 * [[Overview | Overview]]
+* [[Troubleshooting | Troubleshooting]]
 * '''User Guide'''
 ** [[REST APIs | REST API]]
 ** [[Security | Security]]
