@@ -1,3 +1,4 @@
+# Cruise Control Metrics
 Cruise Control uses [dropwizzard](http://www.dropwizard.io) metrics to report its own status. 
 
 Cruise Control metrics are useful to monitor the state of Cruise Control itself. There are metrics for the following sensor types:
@@ -36,14 +37,16 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 
 ### LoadMonitor Sensors
 
-| DESCRIPTION                                                       | MBEAN NAME                                        						|
-|-------------------------------------------------------------------|---------------------------------------------------------------------------|
-| The number of monitored windows                                   | kafka.cruisecontrol:name=LoadMonitor.total-monitored-windows              |
-| The number of partitions that is valid but require extrapolations | kafka.cruisecontrol:name=LoadMonitor.num-partitions-with-extrapolations   |
-| The number of topics                                              | kafka.cruisecontrol:name=LoadMonitor.num-topics                           |
-| The number of valid windows                                       | kafka.cruisecontrol:name=LoadMonitor.valid-windows                        |
-| The monitored partition percentage                                | kafka.cruisecontrol:name=LoadMonitor.monitored-partitions-percentage      |
-| Cluster model creation time in ms                                 | kafka.cruisecontrol:name=LoadMonitor.cluster-model-creation-timer         |
+| DESCRIPTION                                                                                                   | MBEAN NAME                                        						            |
+|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| The number of monitored windows                                                                               | kafka.cruisecontrol:name=LoadMonitor.total-monitored-windows                          |
+| The number of partitions that is valid but require extrapolations                                             | kafka.cruisecontrol:name=LoadMonitor.num-partitions-with-extrapolations               |
+| The number of topics                                                                                          | kafka.cruisecontrol:name=LoadMonitor.num-topics                                       |
+| The metadata factor, which corresponds to (number of replicas) * (number of brokers with replicas) ^ exponent | kafka.cruisecontrol:name=LoadMonitor.metadata-factor                                  |
+| The number of valid windows                                                                                   | kafka.cruisecontrol:name=LoadMonitor.valid-windows                                    |
+| The monitored partition percentage                                                                            | kafka.cruisecontrol:name=LoadMonitor.monitored-partitions-percentage                  |
+| Cluster model creation time in ms                                                                             | kafka.cruisecontrol:name=LoadMonitor.cluster-model-creation-timer                     |
+| The cluster has partitions with ISR > replicas (0: No such partitions, 1: Has such partitions)                | kafka.cruisecontrol:name=LoadMonitor.has-partitions-with-isr-greater-than-replicas    |
 
 ### UserTaskManager Sensors
 
@@ -54,26 +57,37 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 
 ### AnomalyDetector Sensors
 
-| DESCRIPTION                                                                                               | MBEAN NAME                                        				            |
-|-----------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| The number of self healing started                                                                        | kafka.cruisecontrol:name=AnomalyDetector.number-of-self-healing-started       |
-| The ongoing anomaly duration in ms                                                                        | kafka.cruisecontrol:name=AnomalyDetector.ongoing-anomaly-duration-ms          |
-| Whether broker failure self-healing is enabled or not                                                     | kafka.cruisecontrol:name=AnomalyDetector.broker_failure-self-healing-enabled  |
-| Whether goal violation self-healing is enabled or not                                                     | kafka.cruisecontrol:name=AnomalyDetector.goal_violation-self-healing-enabled  |
-| Whether disk failure self-healing is enabled or not                                                       | kafka.cruisecontrol:name=AnomalyDetector.disk_failure-self-healing-enabled    |
-| Whether metric anomaly self-healing is enabled or not                                                     | kafka.cruisecontrol:name=AnomalyDetector.metric_anomaly-self-healing-enabled  |
-| Whether topic anomaly self-healing is enabled or not                                                      | kafka.cruisecontrol:name=AnomalyDetector.topic_anomaly-self-healing-enabled   |
-| Whether goal violation detector identified goals that require human intervention (e.g. cluster expansion) | kafka.cruisecontrol:name=AnomalyDetector.GOAL_VIOLATION-has-unfixable-goals   |
-| Balancedness score (100 = fully-balanced, 0 = fully-unbalanced, -1 = has dead-brokers / disks in cluster) | kafka.cruisecontrol:name=AnomalyDetector.balancedness-score                   |
-| Whether the cluster is under-provisioned or not                                                           | kafka.cruisecontrol:name=AnomalyDetector.under-provisioned                    |
-| Whether the cluster is over-provisioned or not                                                            | kafka.cruisecontrol:name=AnomalyDetector.over-provisioned                     |
-| Whether the cluster is right-sized or not                                                                 | kafka.cruisecontrol:name=AnomalyDetector.right-sized                          |
-| Mean time to start a self-healing fix                                                                     | kafka.cruisecontrol:name=AnomalyDetector.mean-time-to-start-fix-ms            |
-| Broker failure rate                                                                                       | kafka.cruisecontrol:name=AnomalyDetector.broker-failure-rate                  |
-| Goal violation rate                                                                                       | kafka.cruisecontrol:name=AnomalyDetector.goal-violation-rate                  |
-| Metric anomaly rate                                                                                       | kafka.cruisecontrol:name=AnomalyDetector.metric-anomaly-rate                  |
-| Disk failure rate                                                                                         | kafka.cruisecontrol:name=AnomalyDetector.disk-failure-rate                    |
-| Topic anomaly rate                                                                                        | kafka.cruisecontrol:name=AnomalyDetector.topic-anomaly-rate                   |
+| DESCRIPTION                                                                                                       | MBEAN NAME                                        				                                        |
+|-------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| The number of self healing started                                                                                | kafka.cruisecontrol:name=AnomalyDetector.number-of-self-healing-started                                   |
+| The ongoing anomaly duration in ms                                                                                | kafka.cruisecontrol:name=AnomalyDetector.ongoing-anomaly-duration-ms                                      |
+| Whether broker failure self-healing is enabled or not                                                             | kafka.cruisecontrol:name=AnomalyDetector.broker_failure-self-healing-enabled                              |
+| Whether goal violation self-healing is enabled or not                                                             | kafka.cruisecontrol:name=AnomalyDetector.goal_violation-self-healing-enabled                              |
+| Whether disk failure self-healing is enabled or not                                                               | kafka.cruisecontrol:name=AnomalyDetector.disk_failure-self-healing-enabled                                |
+| Whether metric anomaly self-healing is enabled or not                                                             | kafka.cruisecontrol:name=AnomalyDetector.metric_anomaly-self-healing-enabled                              |
+| Whether topic anomaly self-healing is enabled or not                                                              | kafka.cruisecontrol:name=AnomalyDetector.topic_anomaly-self-healing-enabled                               |
+| Whether goal violation detector identified goals that require human intervention (e.g. cluster expansion)         | kafka.cruisecontrol:name=AnomalyDetector.GOAL_VIOLATION-has-unfixable-goals                               |
+| Balancedness score (100 = fully-balanced, 0 = fully-unbalanced, -1 = has dead-brokers / disks in cluster)         | kafka.cruisecontrol:name=AnomalyDetector.balancedness-score                                               |
+| Whether the cluster is under-provisioned or not                                                                   | kafka.cruisecontrol:name=AnomalyDetector.under-provisioned                                                |
+| Whether the cluster is over-provisioned or not                                                                    | kafka.cruisecontrol:name=AnomalyDetector.over-provisioned                                                 |
+| Whether the cluster is right-sized or not                                                                         | kafka.cruisecontrol:name=AnomalyDetector.right-sized                                                      |
+| Mean time to start a self-healing fix                                                                             | kafka.cruisecontrol:name=AnomalyDetector.mean-time-to-start-fix-ms                                        |
+| Broker failure rate                                                                                               | kafka.cruisecontrol:name=AnomalyDetector.broker-failure-rate                                              |
+| Goal violation rate                                                                                               | kafka.cruisecontrol:name=AnomalyDetector.goal-violation-rate                                              |
+| Metric anomaly rate                                                                                               | kafka.cruisecontrol:name=AnomalyDetector.metric-anomaly-rate                                              |
+| Disk failure rate                                                                                                 | kafka.cruisecontrol:name=AnomalyDetector.disk-failure-rate                                                |
+| Topic anomaly rate                                                                                                | kafka.cruisecontrol:name=AnomalyDetector.topic-anomaly-rate                                               |
+| The number of brokers that are metric anomaly suspects, pending more evidence to conclude either way              | kafka.cruisecontrol:name=AnomalyDetector.num-suspect-metric-anomalies                                     |
+| The number of brokers that have recently been identified with a metric anomaly                                    | kafka.cruisecontrol:name=AnomalyDetector.num-recent-metric-anomalies                                      |
+| The number of brokers that continue to be identified with a metric anomaly for a prolonged period                 | kafka.cruisecontrol:name=AnomalyDetector.num-persistent-metric-anomalies                                  |
+| The cluster has partitions with RF > the number of eligible racks (0: No such partitions, 1: Has such partitions) | kafka.cruisecontrol:name=AnomalyDetector.has-partitions-with-replication-factor-greater-than-num-racks    |
+| The time taken by goal violation detection                                                                        | kafka.cruisecontrol:name=AnomalyDetector.goal-violation-detection-timer                                   |
+| The time taken to generate a fix for self-healing for broker failures                                             | kafka.cruisecontrol:name=AnomalyDetector.broker_failure-self-healing-fix-generation-timer                 |
+| The time taken to generate a fix for self-healing for maintenance events                                          | kafka.cruisecontrol:name=AnomalyDetector.maintenance_event-self-healing-fix-generation-timer              |
+| The time taken to generate a fix for self-healing for disk failures                                               | kafka.cruisecontrol:name=AnomalyDetector.disk_failure-self-healing-fix-generation-timer                   |
+| The time taken to generate a fix for self-healing for metric anomalies                                            | kafka.cruisecontrol:name=AnomalyDetector.metric_anomaly-self-healing-fix-generation-timer                 |
+| The time taken to generate a fix for self-healing for goal violations                                             | kafka.cruisecontrol:name=AnomalyDetector.goal_violation-self-healing-fix-generation-timer                 |
+| The time taken to generate a fix for self-healing for topic anomalies                                             | kafka.cruisecontrol:name=AnomalyDetector.topic_anomaly-self-healing-fix-generation-timer                  |
 
 ### GoalOptimizer Sensors
 
@@ -97,3 +111,6 @@ Cruise Control metrics are useful to monitor the state of Cruise Control itself.
 |---------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
 | Service time of a successful request in ms for each endpoint  | kafka.cruisecontrol:name=KafkaCruiseControlServlet.<endpoint-name>-successful-request-execution-timer |
 | Request rate for each endpoint                                | kafka.cruisecontrol:name=KafkaCruiseControlServlet.<endpoint-name>-request-rate                       |
+---
+# Metrics Collection
+You can easily expose Cruise Control metrics by [enabling](https://github.com/linkedin/cruise-control/blob/master/kafka-cruise-control-start.sh#L64) Java Management Extensions (JMX), and collect them by using your favourite JMX collection tool (e.g - [jmx_exporter](https://github.com/prometheus/jmx_exporter)).
