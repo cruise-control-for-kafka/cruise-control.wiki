@@ -22,6 +22,7 @@
     * [Change Kafka topic configuration](#change-kafka-topic-configuration)
     * [Change Cruise Control configuration](#change-cruise-control-configuration)
     * [2-step Verification](#2-step-verification)
+    * [Rightsize the cluster with the Provisioner](#rightsize-the-cluster-with-the-provisioner)
 
 ## Asynchronous Endpoints
 
@@ -497,7 +498,7 @@ Supported parameters are:
 
 Note that **Cruise Control does not wait for the ongoing batch to finish when it stops execution**, i.e. the in-progress batch may still be running after Cruise Control stops the execution.
 
-The `stop_external_agent` parameter is a no-op for CC versions before `2.4.66` and `2.5.58`.
+The `stop_external_agent` parameter is a no-op for CC versions before `2.4.73` and `2.5.65`.
 
 ### Pause metrics load sampling
 The following POST request will let Kafka Cruise Control pause an ongoing metrics sampling process:
@@ -604,3 +605,19 @@ To drop recently removed/demoted brokers, send POST request like:
 ### 2-step Verification
 
 2-step verification aims to help users verify the command they (or their peers) intend to run by letting them review requests explicitly to approve or discard them, and enable execution of only the approved requests. Read [2 step verification for POST requests](https://github.com/linkedin/cruise-control/wiki/2-step-verification-for-POST-requests) for more detail.
+
+### Rightsize the cluster with the Provisioner
+The following POST request can create a request to the provisioner to rightsize the broker or partition of a cluster.
+
+    POST /kafkacruisecontrol/rightsize
+
+Supported parameters are:
+
+| PARAMETER                           | TYPE      | DESCRIPTION                                                                       | DEFAULT   | OPTIONAL  |
+|-------------------------------------|-----------|-----------------------------------------------------------------------------------|-----------|-----------|
+| num_brokers_to_add                  | integer   | difference in broker count to rightsize towards                                   | -1        | yes       |
+| partition_count                     | integer   | target number of partitions to rightsize towards                                  | -1        | yes       |
+| topic                               | regex     | regular expression to specify subject topics                                      | null      | yes       | 
+| doAs                                | string    | propagated user by the trusted proxy service                                      | null      | yes       |
+| get_response_schema                 | boolean   | return JSON schema in response header or not                                      | false     | yes       |
+| json                                | boolean   | return in JSON format or not                                                      | false     | yes       |
