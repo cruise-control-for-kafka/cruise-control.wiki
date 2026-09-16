@@ -7,7 +7,6 @@
 ** [[Security | Security]]
 ** [[Pluggable Components | Pluggable Components]]
 ** [[Configurations | Configurations]]
-** [[Run without ZooKeeper | Run without ZooKeeper]]
 ** [[Sensors | Sensors]]
 ** [[2 step verification for POST requests | 2 step verification for POST requests]]
 ** [[Configure notifications | Configure notifications]]
